@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Team Apex Gaming — Interactive Merch Assistant Concept Demo</title>
+  <meta name="description" content="Official drop lineup concept demo featuring an interactive AI merch assistant for stock & fit advice, live order tracking, and 3-day return pre-screening." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 1. Top Demo Banner + 6. Collapsible Demo Test Cheat Sheet Drawer -->
+  <div class="demo-bar-wrapper" id="demo-bar">
+    <div class="demo-banner">
+      <div class="container demo-banner-inner">
+        <div class="demo-banner-copy">
+          <span class="demo-pulse" aria-hidden="true"></span>
+          <p>
+            <strong>CONCEPT DEMO</strong> — Interactive Merch Assistant Prototype
+            <span class="demo-tech-tag">(Flow-First Hybrid AI + Cloud Run Webhook)</span>
+          </p>
+        </div>
+        <button
+          type="button"
+          class="btn-guide-toggle"
+          id="toggle-test-guide"
+          aria-expanded="false"
+          aria-controls="test-cheat-sheet"
+        >
+          <span>Open Test Guide</span>
+          <svg class="chevron-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4 6L8 10L12 6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <aside
+      id="test-cheat-sheet"
+      class="cheat-sheet-drawer"
+      aria-hidden="true"
+      aria-label="Demo Test Cheat Sheet"
+    >
+      <div class="container cheat-sheet-inner">
+        <div class="cheat-sheet-header">
+          <div>
+            <span class="eyebrow-tag">SANDBOX TEST ORDERS</span>
+            <h2>Demo Test Cheat Sheet</h2>
+            <p>Use any of these 4 mock orders in the AI assistant to test live order lookup and 3-day return eligibility.</p>
+          </div>
+          <button type="button" class="btn-drawer-chat" data-open-chat>
+            Launch Assistant to Test
+          </button>
+        </div>
+
+        <div class="cheat-sheet-grid">
+          <div class="mock-order-card">
+            <div class="mock-order-top">
+              <button type="button" class="copy-chip" data-copy="#1001" title="Copy order ID">
+                <span>#1001</span>
+                <span class="copy-hint">Copy</span>
+              </button>
+              <span class="status-pill status-transit">Dispatched (Day 3)</span>
+            </div>
+            <div class="mock-order-creds">
+              <button type="button" class="cred-btn" data-copy="rohan.sharma@example.com" title="Copy email">rohan.sharma@example.com</button>
+              <span class="cred-or">or</span>
+              <button type="button" class="cred-btn" data-copy="9876543210" title="Copy phone">9876543210</button>
+            </div>
+          </div>
+
+          <div class="mock-order-card">
+            <div class="mock-order-top">
+              <button type="button" class="copy-chip" data-copy="#1002" title="Copy order ID">
+                <span>#1002</span>
+                <span class="copy-hint">Copy</span>
+              </button>
+              <span class="status-pill status-processing">Processing (Day 2)</span>
+            </div>
+            <div class="mock-order-creds">
+              <button type="button" class="cred-btn" data-copy="priya.nair@example.com" title="Copy email">priya.nair@example.com</button>
+              <span class="cred-or">or</span>
+              <button type="button" class="cred-btn" data-copy="9123456789" title="Copy phone">9123456789</button>
+            </div>
+          </div>
+
+          <div class="mock-order-card">
+            <div class="mock-order-top">
+              <button type="button" class="copy-chip" data-copy="#1003" title="Copy order ID">
+                <span>#1003</span>
+                <span class="copy-hint">Copy</span>
+              </button>
+              <span class="status-pill status-pass">Delivered 2 days ago (PASSES 3-day return)</span>
+            </div>
+            <div class="mock-order-creds">
+              <button type="button" class="cred-btn" data-copy="aarav.patel@example.com" title="Copy email">aarav.patel@example.com</button>
+              <span class="cred-or">or</span>
+              <button type="button" class="cred-btn" data-copy="9988776655" title="Copy phone">9988776655</button>
+            </div>
+          </div>
+
+          <div class="mock-order-card">
+            <div class="mock-order-top">
+              <button type="button" class="copy-chip" data-copy="#1004" title="Copy order ID">
+                <span>#1004</span>
+                <span class="copy-hint">Copy</span>
+              </button>
+              <span class="status-pill status-reject">Delivered 6 days ago (REJECTED &gt;3-day return)</span>
+            </div>
+            <div class="mock-order-creds">
+              <button type="button" class="cred-btn" data-copy="kabir.verma@example.com" title="Copy email">kabir.verma@example.com</button>
+              <span class="cred-or">or</span>
+              <button type="button" class="cred-btn" data-copy="9001122334" title="Copy phone">9001122334</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- 2. Navigation Bar -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#top" class="brand-mark" aria-label="APEX MERCH Home">
+        <svg class="brand-emblem" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <polygon points="16,2 30,27 23,27 16,14 9,27 2,27" fill="#e11d48" />
+          <polygon points="16,18 21,27 11,27" fill="#22d3ee" />
+        </svg>
+        <span class="brand-text">APEX <span class="brand-slash">//</span> MERCH</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#drops">Drops</a>
+        <a href="#sizing-fit">Sizing &amp; Fit</a>
+        <a href="#policies">Policies</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-nav-cta" data-open-chat>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M21 11.5C21 16.1944 16.9706 20 12 20C10.506 20 9.097 19.656 7.855 19.046L3 20.5L4.39 16.329C3.511 14.932 3 13.279 3 11.5C3 6.80558 7.02944 3 12 3C16.9706 3 21 6.80558 21 11.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          </svg>
+          <span>Launch AI Assistant</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- 3. Hero Section -->
+    <section class="hero-section">
+      <div class="hero-grid-bg" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <div class="hero-kicker">
+          <span class="kicker-dot" aria-hidden="true"></span>
+          <span>TEAM APEX GAMING // OFFICIAL MERCH STOREFRONT PROTOTYPE</span>
+        </div>
+
+        <h1 class="hero-headline">OFFICIAL DROP LINEUP. ZERO-WAIT SUPPORT.</h1>
+
+        <p class="hero-subheadline">
+          Get instant stock &amp; fit advice across all 6 drop pieces, run live mock order tracking, and complete automated 3-day defective return pre-screening in seconds.
+        </p>
+
+        <div class="hero-ctas">
+          <a href="#drops" class="btn btn-primary btn-lg">
+            <span>Explore 6-Item Lineup</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3V13M8 13L3.5 8.5M8 13L12.5 8.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+          <button type="button" class="btn btn-secondary btn-lg" data-open-chat>
+            <span>Test Merch Assistant</span>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3 8H13M13 8L8.5 3.5M13 8L8.5 12.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="trust-pills" role="list" aria-label="Storefront highlights">
+          <div class="trust-pill" role="listitem">
+            <span class="pill-accent" aria-hidden="true"></span>
+            <span>Free India-Wide Shipping</span>
+          </div>
+          <div class="trust-pill" role="listitem">
+            <span class="pill-accent" aria-hidden="true"></span>
+            <span>Up to 13 Working Days Delivery</span>
+          </div>
+          <div class="trust-pill" role="listitem">
+            <span class="pill-accent" aria-hidden="true"></span>
+            <span>Strict 3-Day Defective-Only Return Policy</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Verified 6-Item Product Grid -->
+    <section id="drops" class="catalog-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-tag">VERIFIED 6-ITEM LINEUP</span>
+            <h2 class="section-title">Current Drop Catalog</h2>
+          </div>
+          <p class="section-subtitle">
+            Every SKU below reflects live inventory, verified fit notes, and direct AI assistant triggers for sizing checks or restock waitlists.
+          </p>
+        </div>
+
+        <div class="product-grid">
+          <!-- Item 1: Fan Edition Jersey -->
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="stock-badge badge-in-stock">IN STOCK</span>
+              <span class="sku-tag">DROP // 01</span>
+              <svg class="apparel-svg" viewBox="0 0 240 200" fill="none" aria-label="Stylized Fan Edition Jersey silhouette">
+                <defs>
+                  <linearGradient id="jerseyFanGrad" x1="40" y1="20" x2="200" y2="185" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#192033" />
+                    <stop offset="100%" stop-color="#0d111b" />
+                  </linearGradient>
+                </defs>
+                <!-- Jersey silhouette -->
+                <path d="M84 26L50 42L24 78L52 98L68 78V178H172V78L188 98L216 78L190 42L156 26C146 38 134 44 120 44C106 44 94 38 84 26Z" fill="url(#jerseyFanGrad)" stroke="#2b354f" stroke-width="2" />
+                <!-- Collar V-trim -->
+                <path d="M84 26L120 56L156 26" stroke="#e11d48" stroke-width="3" stroke-linejoin="round" />
+                <!-- Sublimation geometric chevrons -->
+                <path d="M68 86L120 118L172 86" stroke="#22d3ee" stroke-width="2" stroke-opacity="0.7" />
+                <path d="M68 104L120 136L172 104" stroke="#e11d48" stroke-width="2" stroke-opacity="0.75" />
+                <polygon points="120,66 132,86 108,86" fill="#e11d48" fill-opacity="0.85" />
+                <text x="120" y="160" text-anchor="middle" fill="#94a3b8" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="2">APEX // FAN</text>
+              </svg>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="product-sizes">Sizes: XS–XXXL</span>
+                <span class="product-price">₹999</span>
+              </div>
+              <h3 class="product-title">Fan Edition | Official Team Apex Gaming Jersey</h3>
+              <p class="product-note">
+                Relaxed fit (NOT oversized), lighter GSM, full sublimation print.
+              </p>
+              <div class="product-footer">
+                <button type="button" class="btn-card-chat" data-open-chat>
+                  <span>Check Fit in Chat</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 2: Jonathan Edition | The Iconic 16 Jersey -->
+          <article class="product-card product-card-soldout">
+            <div class="product-visual">
+              <span class="stock-badge badge-sold-out">SOLD OUT • DROP 02</span>
+              <span class="sku-tag">ICONIC // 16</span>
+              <svg class="apparel-svg" viewBox="0 0 240 200" fill="none" aria-label="Stylized Jonathan Edition Iconic 16 Jersey silhouette">
+                <defs>
+                  <linearGradient id="jersey16Grad" x1="35" y1="20" x2="205" y2="185" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1b1523" />
+                    <stop offset="100%" stop-color="#0d1019" />
+                  </linearGradient>
+                </defs>
+                <!-- Oversized drop-shoulder silhouette -->
+                <path d="M82 26L40 44L16 86L48 106L66 84V180H174V84L192 106L224 86L200 44L158 26C148 39 135 45 120 45C105 45 92 39 82 26Z" fill="url(#jersey16Grad)" stroke="#382538" stroke-width="2" />
+                <!-- Diagonal crimson slash -->
+                <path d="M66 146L174 72" stroke="#e11d48" stroke-width="4" stroke-opacity="0.85" />
+                <path d="M66 156L174 82" stroke="#22d3ee" stroke-width="1.5" stroke-opacity="0.6" />
+                <!-- Iconic 16 numeral -->
+                <text x="120" y="120" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="42" font-weight="700" letter-spacing="-1">16</text>
+                <text x="120" y="164" text-anchor="middle" fill="#94a3b8" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" letter-spacing="2.2">DROP 02 // EDITION</text>
+              </svg>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="product-sizes product-sizes-muted">Waitlist Open</span>
+                <span class="product-price">₹2,016</span>
+              </div>
+              <h3 class="product-title">Jonathan Edition | The Iconic 16 Jersey</h3>
+              <p class="product-note">
+                Very oversized fit (order 1 size smaller), 4-way stretch polyester, celebrates 16 solo frags.
+              </p>
+              <div class="product-footer">
+                <button type="button" class="btn-card-chat btn-card-waitlist" data-open-chat>
+                  <span>Join Restock Waitlist</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 3.5V8L10.5 9.5M14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 3: FFMIC Champions Relaxed Fit T-Shirt -->
+          <article class="product-card product-card-soldout">
+            <div class="product-visual">
+              <span class="stock-badge badge-sold-out">SOLD OUT</span>
+              <span class="sku-tag">CHAMPS // TEE</span>
+              <svg class="apparel-svg" viewBox="0 0 240 200" fill="none" aria-label="Stylized FFMIC Champions T-Shirt silhouette">
+                <defs>
+                  <linearGradient id="teeGrad" x1="45" y1="24" x2="195" y2="180" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#181e2d" />
+                    <stop offset="100%" stop-color="#0d111a" />
+                  </linearGradient>
+                </defs>
+                <!-- Relaxed tee silhouette -->
+                <path d="M86 28L52 44L26 82L54 100L70 80V178H170V80L186 100L214 82L188 44L154 28C145 40 133 46 120 46C107 46 95 40 86 28Z" fill="url(#teeGrad)" stroke="#2a334a" stroke-width="2" />
+                <!-- Crew collar -->
+                <path d="M86 28C96 48 144 48 154 28" stroke="#94a3b8" stroke-width="2" stroke-opacity="0.5" />
+                <!-- Geometric Champions crest -->
+                <polygon points="120,66 138,88 128,112 112,112 102,88" stroke="#22d3ee" stroke-width="2" fill="#e11d48" fill-opacity="0.18" />
+                <path d="M108 88H132" stroke="#e11d48" stroke-width="2.5" />
+                <text x="120" y="138" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" letter-spacing="2">FFMIC</text>
+                <text x="120" y="156" text-anchor="middle" fill="#94a3b8" font-family="Space Grotesk, sans-serif" font-size="9.5" font-weight="600" letter-spacing="2">CHAMPIONS</text>
+              </svg>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="product-sizes product-sizes-muted">Waitlist Open</span>
+                <span class="product-price">₹899</span>
+              </div>
+              <h3 class="product-title">Team Apex Gaming FFMIC Champions Relaxed Fit T-Shirt</h3>
+              <p class="product-note">
+                Relaxed fit champions graphic tee. Currently out of stock — get notified first on restock.
+              </p>
+              <div class="product-footer">
+                <button type="button" class="btn-card-chat btn-card-waitlist" data-open-chat>
+                  <span>Join Restock Waitlist</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M8 3.5V8L10.5 9.5M14 8C14 11.3137 11.3137 14 8 14C4.68629 14 2 11.3137 2 8C2 4.68629 4.68629 2 8 2C11.3137 2 14 4.68629 14 8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 4: KICK Signature Hoodie -->
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="stock-badge badge-in-stock">IN STOCK</span>
+              <span class="sku-tag">APEX × KICK</span>
+              <svg class="apparel-svg" viewBox="0 0 240 200" fill="none" aria-label="Stylized Apex x KICK Signature Hoodie silhouette">
+                <defs>
+                  <linearGradient id="hoodieGrad" x1="40" y1="18" x2="200" y2="185" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#192134" />
+                    <stop offset="100%" stop-color="#0c1018" />
+                  </linearGradient>
+                </defs>
+                <!-- Hoodie body & long sleeves -->
+                <path d="M88 38L50 50L22 140L48 148L68 86V176H172V86L192 148L218 140L190 50L152 38" fill="url(#hoodieGrad)" stroke="#2b354f" stroke-width="2" stroke-linejoin="round" />
+                <!-- Hood outline -->
+                <path d="M88 38C90 16 150 16 152 38C142 52 98 52 88 38Z" fill="#131928" stroke="#22d3ee" stroke-width="1.8" stroke-opacity="0.7" />
+                <!-- Drawstrings -->
+                <line x1="112" y1="48" x2="110" y2="74" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+                <line x1="128" y1="48" x2="130" y2="74" stroke="#94a3b8" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Kangaroo pocket -->
+                <path d="M88 128H152L160 164H80L88 128Z" fill="#0f1420" stroke="#2b354f" stroke-width="1.8" />
+                <!-- Chest bar -->
+                <rect x="92" y="92" width="56" height="4" rx="2" fill="#e11d48" />
+                <text x="120" y="112" text-anchor="middle" fill="#f8fafc" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" letter-spacing="1.8">APEX × KICK</text>
+              </svg>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="product-sizes">5 of 6 sizes (XXL Sold Out)</span>
+                <span class="product-price">₹2,299</span>
+              </div>
+              <h3 class="product-title">Team Apex Gaming × KICK Signature Hoodie</h3>
+              <p class="product-note">
+                Relaxed fit.
+              </p>
+              <div class="product-footer">
+                <button type="button" class="btn-card-chat" data-open-chat>
+                  <span>Check Fit in Chat</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 5: KICK Signature Joggers -->
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="stock-badge badge-in-stock">IN STOCK</span>
+              <span class="sku-tag">APEX × KICK</span>
+              <svg class="apparel-svg" viewBox="0 0 240 200" fill="none" aria-label="Stylized Apex x KICK Signature Joggers silhouette">
+                <defs>
+                  <linearGradient id="joggersGrad" x1="70" y1="20" x2="170" y2="185" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#192134" />
+                    <stop offset="100%" stop-color="#0c1018" />
+                  </linearGradient>
+                </defs>
+                <!-- Waistband -->
+                <rect x="76" y="24" width="88" height="16" rx="4" fill="#141a29" stroke="#2b354f" stroke-width="2" />
+                <!-- Legs -->
+                <path d="M76 40L64 176H96L114 88L120 74L126 88L144 176H176L164 40H76Z" fill="url(#joggersGrad)" stroke="#2b354f" stroke-width="2" stroke-linejoin="round" />
+                <!-- Drawstring -->
+                <path d="M115 40L111 58M125 40L129 58" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" />
+                <!-- Side tech stripe -->
+                <line x1="74" y1="54" x2="67" y2="162" stroke="#e11d48" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="166" y1="54" x2="173" y2="162" stroke="#22d3ee" stroke-width="2.5" stroke-linecap="round" />
+                <!-- Cuffs -->
+                <rect x="64" y="170" width="32" height="8" rx="2" fill="#141a29" stroke="#2b354f" stroke-width="1.5" />
+                <rect x="144" y="170" width="32" height="8" rx="2" fill="#141a29" stroke="#2b354f" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="product-sizes">4 of 4 sizes available</span>
+                <span class="product-price">₹1,999</span>
+              </div>
+              <h3 class="product-title">Team Apex Gaming × KICK Signature Joggers</h3>
+              <p class="product-note">
+                Full size run currently in stock across all 4 available sizes.
+              </p>
+              <div class="product-footer">
+                <button type="button" class="btn-card-chat" data-open-chat>
+                  <span>Check Fit in Chat</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Item 6: KICK Signature Varsity Jacket -->
+          <article class="product-card">
+            <div class="product-visual">
+              <span class="stock-badge badge-in-stock">IN STOCK</span>
+              <span class="sku-tag">APEX × KICK</span>
+              <svg class="apparel-svg" viewBox="0 0 240 200" fill="none" aria-label="Stylized Apex x KICK Signature Varsity Jacket silhouette">
+                <defs>
+                  <linearGradient id="varsityGrad" x1="40" y1="24" x2="200" y2="185" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#1b2236" />
+                    <stop offset="100%" stop-color="#0d111b" />
+                  </linearGradient>
+                </defs>
+                <!-- Jacket body & sleeves -->
+                <path d="M88 30L50 46L22 142L48 150L68 88V176H172V88L192 150L218 142L190 46L152 30C142 42 132 46 120 46C108 46 98 42 88 30Z" fill="url(#varsityGrad)" stroke="#2b354f" stroke-width="2" stroke-linejoin="round" />
+                <!-- Ribbed collar -->
+                <path d="M88 30C98 46 142 46 152 30" stroke="#e11d48" stroke-width="4" stroke-linecap="round" />
+                <!-- Center snap placket -->
+                <line x1="120" y1="46" x2="120" y2="176" stroke="#2b354f" stroke-width="2" />
+                <circle cx="120" cy="68" r="2.5" fill="#22d3ee" />
+                <circle cx="120" cy="94" r="2.5" fill="#22d3ee" />
+                <circle cx="120" cy="120" r="2.5" fill="#22d3ee" />
+                <circle cx="120" cy="146" r="2.5" fill="#22d3ee" />
+                <!-- Geometric Apex chest patch -->
+                <polygon points="146,68 158,90 134,90" fill="#e11d48" />
+                <!-- Hem stripe -->
+                <rect x="68" y="166" width="104" height="10" fill="#141a29" stroke="#2b354f" stroke-width="1.5" />
+                <line x1="70" y1="171" x2="170" y2="171" stroke="#e11d48" stroke-width="1.5" />
+              </svg>
+            </div>
+
+            <div class="product-body">
+              <div class="product-meta-row">
+                <span class="product-sizes">5 of 6 sizes (XXL Sold Out)</span>
+                <span class="product-price">₹2,599</span>
+              </div>
+              <h3 class="product-title">Team Apex Gaming × KICK Signature Varsity Jacket</h3>
+              <p class="product-note">
+                Relaxed fit.
+              </p>
+              <div class="product-footer">
+                <button type="button" class="btn-card-chat" data-open-chat>
+                  <span>Check Fit in Chat</span>
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="M3 8H13M13 8L9 4M13 8L9 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Policies & Sizing Transparency Strip -->
+    <section id="policies" class="policies-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow-tag">STOREFRONT TRANSPARENCY</span>
+            <h2 class="section-title">Shipping, Sizing &amp; Return Rules</h2>
+          </div>
+          <p class="section-subtitle">
+            Clear fulfillment timelines and strict verification rules enforced consistently by both our storefront and AI support assistant.
+          </p>
+        </div>
+
+        <div class="policies-grid">
+          <!-- Card 1: Shipping -->
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M3 6H15V16H3V6Z" stroke="#22d3ee" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M15 9H19L21 12V16H15V9Z" stroke="#22d3ee" stroke-width="1.8" stroke-linejoin="round" />
+                <circle cx="7.5" cy="17.5" r="2" fill="#090b10" stroke="#e11d48" stroke-width="1.8" />
+                <circle cx="17.5" cy="17.5" r="2" fill="#090b10" stroke="#e11d48" stroke-width="1.8" />
+              </svg>
+            </div>
+            <h3>Shipping (India Only)</h3>
+            <ul class="policy-list">
+              <li>Free prepaid shipping (UPI / Cards / Wallets).</li>
+              <li><strong>5 working days</strong> dispatch (Mon–Sat) + <strong>5–8 working days</strong> transit (allow up to <strong>13 working days</strong>).</li>
+              <li>Address cannot be changed after dispatch.</li>
+              <li>Refused delivery deducts actual 2-way courier cost or <strong>₹200</strong> (whichever is higher), except visibly damaged/tampered parcels.</li>
+            </ul>
+          </article>
+
+          <!-- Card 2: Sizing & No-Exchange Notice -->
+          <article id="sizing-fit" class="policy-card">
+            <div class="policy-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M4 15L15 4L20 9L9 20L4 15Z" stroke="#22d3ee" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M12 7L14 9M9.5 9.5L11.5 11.5M7 12L9 14" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round" />
+              </svg>
+            </div>
+            <h3>Sizing &amp; No-Exchange Notice</h3>
+            <ul class="policy-list">
+              <li>Allow <strong>0.5–1.5 inch</strong> measurement tolerance across garments.</li>
+              <li>Wrong size selected by buyer is <strong>strictly non-returnable — NO size exchanges</strong>.</li>
+              <li>Unsure between Relaxed vs. Very Oversized drops? Verify with our AI fit guide before ordering.</li>
+            </ul>
+          </article>
+
+          <!-- Card 3: Strict 3-Day Return Pre-Screener -->
+          <article class="policy-card">
+            <div class="policy-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                <path d="M12 3L20 7V12C20 16.5 16.6 20.4 12 21.5C7.4 20.4 4 16.5 4 12V7L12 3Z" stroke="#e11d48" stroke-width="1.8" stroke-linejoin="round" />
+                <path d="M9 12L11 14L15.5 9.5" stroke="#22d3ee" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+            <h3>Strict 3-Day Return Pre-Screener</h3>
+            <ul class="policy-list">
+              <li>Defective, damaged, or wrong item only within <strong>3 days of delivery</strong>.</li>
+              <li>Continuous unedited unboxing video from sealed poly-mailer bag + <strong>4 mandatory proofs</strong> required for <a href="mailto:support@teamapex.gg" class="inline-link">support@teamapex.gg</a>.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- 7. Footer -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-text">APEX <span class="brand-slash">//</span> MERCH</span>
+      </div>
+      <p class="footer-disclaimer">
+        Interactive Merch Assistant Concept Demo — Built for demonstration purposes. All mock order tracking and ticket IDs run on a sandbox Google Cloud Run backend.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Non-blocking toast feedback for clipboard / widget fallback -->
+  <div id="demo-toast" class="demo-toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+
+<!-- Styled Dark-Mode Dialogflow CX Messenger -->
+<link rel="stylesheet" href="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/themes/df-messenger-default.css">
+<script src="https://www.gstatic.com/dialogflow-console/fast/df-messenger/prod/v1/df-messenger.js"></script>
+
+<style>
+  df-messenger {
+    z-index: 9999;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+
+    /* Core Dark Theme */
+    --df-messenger-font-family: 'Inter', 'Google Sans', sans-serif;
+    --df-messenger-font-color: #f8fafc;
+    --df-messenger-primary-color: #e11d48;
+    --df-messenger-chat-background: #0d111a;
+    --df-messenger-chat-border: 1px solid #263046;
+    --df-messenger-chat-border-radius: 14px;
+
+    /* Title Bar */
+    --df-messenger-titlebar-background: #131926;
+    --df-messenger-titlebar-font-color: #f8fafc;
+    --df-messenger-titlebar-subtitle-font-color: #94a3b8;
+    --df-messenger-titlebar-border-bottom: 1px solid #263046;
+
+    /* Message Bubbles */
+    --df-messenger-message-bot-background: #171e2e;
+    --df-messenger-message-user-background: #be123c;
+
+    /* Input Bar */
+    --df-messenger-input-background: #131926;
+    --df-messenger-input-font-color: #f8fafc;
+    --df-messenger-input-placeholder-font-color: #64748b;
+
+    /* Suggestion Chips */
+    --df-messenger-chips-background: #171e2e;
+    --df-messenger-chips-background-hover: #e11d48;
+    --df-messenger-chips-font-color: #f8fafc;
+    --df-messenger-chips-border-color: #334155;
+    --df-messenger-chips-border-color-hover: #e11d48;
+    --df-messenger-chips-border-radius: 999px;
+  }
+</style>
+
+<df-messenger
+  location="global"
+  project-id="g-records-retail-bot-501106"
+  agent-id="788ebd16-9003-49a7-86c0-66e1b74ffeed"
+  language-code="en"
+  intent="WELCOME"
+  storage-option="none"
+  max-query-length="-1">
+  <df-messenger-chat-bubble
+    chat-title="Team Apex Merch Assistant"
+    chat-subtitle="Merch • Orders • 3-Day Returns">
+  </df-messenger-chat-bubble>
+</df-messenger>
+</body>
+</html>
