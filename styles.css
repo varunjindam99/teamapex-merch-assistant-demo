@@ -1,28 +1,100 @@
 /* ==========================================================================
-   Team Apex Gaming — Interactive Merch Assistant Concept Demo
-   Original Dark-Mode Esports Storefront Stylesheet
+   TAG // MERCH DEMO — Minimalist Editorial Esports Streetwear Stylesheet
+   Default: Light Mode | Supported: Light & Dark via html[data-theme]
    ========================================================================== */
 
+:root,
+html[data-theme="light"] {
+  --bg-base: #f7f7f5;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #f0efe9;
+  --bg-visual: #f0efe9;
+  --bg-drawer: #f1f0eb;
+  --bg-header: rgba(247, 247, 245, 0.92);
+  --bg-banner: #111111;
+  --banner-text: #f7f7f5;
+  --banner-muted: #a3a39e;
+
+  --border-subtle: #e5e5e0;
+  --border-strong: #cfcfc8;
+
+  --text-primary: #111111;
+  --text-muted: #5a5a58;
+
+  --accent: #ff4d00;
+  --accent-hover: #e04300;
+  --accent-soft: rgba(255, 77, 0, 0.1);
+  --accent-border: rgba(255, 77, 0, 0.32);
+
+  --badge-in-bg: #e7f6ec;
+  --badge-in-text: #146c37;
+  --badge-in-border: #b8e4c8;
+
+  --badge-out-bg: #ffede6;
+  --badge-out-text: #b83200;
+  --badge-out-border: #ffc9b3;
+
+  --status-transit-bg: #e8f2fc;
+  --status-transit-text: #0f5298;
+  --status-transit-border: #c2dcf7;
+
+  --status-proc-bg: #fef5e2;
+  --status-proc-text: #945d00;
+  --status-proc-border: #f7dfad;
+
+  --shadow-card: 0 10px 28px rgba(17, 17, 17, 0.06);
+  --shadow-toast: 0 14px 32px rgba(17, 17, 17, 0.14);
+}
+
+html[data-theme="dark"] {
+  --bg-base: #0b0c0e;
+  --bg-surface: #14161a;
+  --bg-surface-alt: #1b1e24;
+  --bg-visual: #101216;
+  --bg-drawer: #101216;
+  --bg-header: rgba(11, 12, 14, 0.92);
+  --bg-banner: #14161a;
+  --banner-text: #f4f4f5;
+  --banner-muted: #9ca3af;
+
+  --border-subtle: #262932;
+  --border-strong: #363b47;
+
+  --text-primary: #f4f4f5;
+  --text-muted: #9ca3af;
+
+  --accent: #ff5714;
+  --accent-hover: #ff6e33;
+  --accent-soft: rgba(255, 87, 20, 0.14);
+  --accent-border: rgba(255, 87, 20, 0.42);
+
+  --badge-in-bg: rgba(34, 197, 94, 0.14);
+  --badge-in-text: #4ade80;
+  --badge-in-border: rgba(34, 197, 94, 0.34);
+
+  --badge-out-bg: rgba(255, 87, 20, 0.15);
+  --badge-out-text: #ff8c5a;
+  --badge-out-border: rgba(255, 87, 20, 0.38);
+
+  --status-transit-bg: rgba(56, 189, 248, 0.14);
+  --status-transit-text: #7dd3fc;
+  --status-transit-border: rgba(56, 189, 248, 0.32);
+
+  --status-proc-bg: rgba(251, 191, 36, 0.14);
+  --status-proc-text: #fcd34d;
+  --status-proc-border: rgba(251, 191, 36, 0.32);
+
+  --shadow-card: 0 14px 32px rgba(0, 0, 0, 0.36);
+  --shadow-toast: 0 16px 36px rgba(0, 0, 0, 0.55);
+}
+
 :root {
-  --bg-base: #090b10;
-  --bg-surface: #111520;
-  --bg-surface-elevated: #161c2b;
-  --border-subtle: #1f2638;
-  --border-strong: #2d3752;
-  --accent-crimson: #e11d48;
-  --accent-crimson-hover: #be123c;
-  --accent-cyan: #22d3ee;
-  --text-primary: #f8fafc;
-  --text-muted: #94a3b8;
-  --status-green: #22c55e;
-  --status-red: #f43f5e;
-  --status-amber: #f59e0b;
   --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-display: "Space Grotesk", "Inter", sans-serif;
   --container-max: 1200px;
   --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 16px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }
 
 *,
@@ -46,6 +118,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 a {
@@ -68,30 +141,30 @@ button {
 .eyebrow-tag {
   display: inline-block;
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--accent-cyan);
+  color: var(--accent);
   margin-bottom: 8px;
 }
 
 /* ==========================================================================
-   1. Sticky Top Demo Banner & 6. Collapsible Cheat Sheet Drawer
+   Sticky Top Demo Banner & Collapsible Test Guide Drawer (z-index < 9000)
    ========================================================================== */
 
 .demo-bar-wrapper {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(9, 11, 16, 0.94);
-  backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border-subtle);
 }
 
 .demo-banner {
-  background: linear-gradient(90deg, rgba(225, 29, 72, 0.14) 0%, rgba(17, 21, 32, 0.95) 45%, rgba(34, 211, 238, 0.1) 100%);
+  background: var(--bg-banner);
+  color: var(--banner-text);
   padding: 9px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .demo-banner-inner {
@@ -107,7 +180,6 @@ button {
   align-items: center;
   gap: 10px;
   font-size: 0.8125rem;
-  color: var(--text-primary);
 }
 
 .demo-banner-copy p {
@@ -116,33 +188,33 @@ button {
 
 .demo-banner-copy strong {
   font-family: var(--font-display);
-  letter-spacing: 0.06em;
-  color: var(--accent-cyan);
+  letter-spacing: 0.08em;
+  color: var(--accent);
 }
 
 .demo-tech-tag {
-  color: var(--text-muted);
+  color: var(--banner-muted);
 }
 
 .demo-pulse {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: var(--accent-crimson);
-  box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+  background: var(--accent);
   flex-shrink: 0;
+  box-shadow: 0 0 0 0 rgba(255, 77, 0, 0.65);
   animation: pulse-ring 2s infinite;
 }
 
 @keyframes pulse-ring {
   0% {
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0.7);
+    box-shadow: 0 0 0 0 rgba(255, 77, 0, 0.65);
   }
   70% {
-    box-shadow: 0 0 0 7px rgba(225, 29, 72, 0);
+    box-shadow: 0 0 0 7px rgba(255, 77, 0, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(225, 29, 72, 0);
+    box-shadow: 0 0 0 0 rgba(255, 77, 0, 0);
   }
 }
 
@@ -150,21 +222,22 @@ button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 14px;
+  padding: 6px 13px;
   border-radius: var(--radius-sm);
-  border: 1px solid rgba(34, 211, 238, 0.45);
-  background: rgba(34, 211, 238, 0.1);
-  color: var(--accent-cyan);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
   font-family: var(--font-display);
-  font-size: 0.78rem;
+  font-size: 0.76rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-guide-toggle:hover {
-  background: rgba(34, 211, 238, 0.18);
-  border-color: var(--accent-cyan);
+  background: var(--accent);
+  border-color: var(--accent);
 }
 
 .btn-guide-toggle .chevron-icon {
@@ -181,16 +254,14 @@ button {
   grid-template-rows: 0fr;
   opacity: 0;
   visibility: hidden;
-  transition: grid-template-rows 0.32s ease, opacity 0.24s ease, visibility 0.32s ease;
-  background: #0c1018;
-  border-top: 1px solid transparent;
+  transition: grid-template-rows 0.3s ease, opacity 0.24s ease, visibility 0.3s ease;
+  background: var(--bg-drawer);
 }
 
 .cheat-sheet-drawer.is-open {
   grid-template-rows: 1fr;
   opacity: 1;
   visibility: visible;
-  border-top-color: var(--border-subtle);
 }
 
 .cheat-sheet-inner {
@@ -218,6 +289,8 @@ button {
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
 
 .cheat-sheet-header p {
@@ -229,17 +302,20 @@ button {
 .btn-drawer-chat {
   padding: 9px 16px;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--accent-crimson);
-  background: var(--accent-crimson);
-  color: var(--text-primary);
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
   font-family: var(--font-display);
   font-size: 0.8125rem;
-  font-weight: 600;
-  transition: background-color 0.2s ease;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-drawer-chat:hover {
-  background: var(--accent-crimson-hover);
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
 }
 
 .cheat-sheet-grid {
@@ -272,7 +348,7 @@ button {
   gap: 8px;
   padding: 4px 10px;
   border-radius: var(--radius-sm);
-  background: #171d2c;
+  background: var(--bg-surface-alt);
   border: 1px solid var(--border-strong);
   color: var(--text-primary);
   font-family: var(--font-display);
@@ -282,48 +358,48 @@ button {
 }
 
 .copy-chip:hover {
-  border-color: var(--accent-cyan);
+  border-color: var(--accent);
 }
 
 .copy-hint {
   font-family: var(--font-body);
   font-size: 0.6875rem;
-  font-weight: 500;
-  color: var(--accent-cyan);
+  font-weight: 600;
+  color: var(--accent);
   text-transform: uppercase;
   letter-spacing: 0.05em;
 }
 
 .status-pill {
   font-family: var(--font-display);
-  font-size: 0.75rem;
+  font-size: 0.74rem;
   font-weight: 600;
   padding: 4px 10px;
   border-radius: 999px;
 }
 
 .status-transit {
-  color: #38bdf8;
-  background: rgba(56, 189, 248, 0.12);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  color: var(--status-transit-text);
+  background: var(--status-transit-bg);
+  border: 1px solid var(--status-transit-border);
 }
 
 .status-processing {
-  color: #fbbf24;
-  background: rgba(251, 191, 36, 0.12);
-  border: 1px solid rgba(251, 191, 36, 0.3);
+  color: var(--status-proc-text);
+  background: var(--status-proc-bg);
+  border: 1px solid var(--status-proc-border);
 }
 
 .status-pass {
-  color: #4ade80;
-  background: rgba(34, 197, 94, 0.12);
-  border: 1px solid rgba(34, 197, 94, 0.32);
+  color: var(--badge-in-text);
+  background: var(--badge-in-bg);
+  border: 1px solid var(--badge-in-border);
 }
 
 .status-reject {
-  color: #fb7185;
-  background: rgba(225, 29, 72, 0.14);
-  border: 1px solid rgba(225, 29, 72, 0.36);
+  color: var(--badge-out-text);
+  background: var(--badge-out-bg);
+  border: 1px solid var(--badge-out-border);
 }
 
 .mock-order-creds {
@@ -346,8 +422,8 @@ button {
 }
 
 .cred-btn:hover {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .cred-or {
@@ -356,38 +432,43 @@ button {
 }
 
 /* ==========================================================================
-   2. Navigation Bar
+   Navigation Bar (z-index strictly < 9000)
    ========================================================================== */
 
 .site-header {
+  position: relative;
+  z-index: 90;
+  background: var(--bg-header);
+  backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--border-subtle);
-  background: rgba(9, 11, 16, 0.85);
 }
 
 .nav-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 18px;
   min-height: 70px;
 }
 
 .brand-mark {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 11px;
+  color: var(--text-primary);
 }
 
 .brand-text {
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1rem;
   font-weight: 700;
   letter-spacing: 0.08em;
+  text-transform: uppercase;
   color: var(--text-primary);
 }
 
 .brand-slash {
-  color: var(--accent-crimson);
+  color: var(--accent);
 }
 
 .nav-links {
@@ -397,14 +478,55 @@ button {
 }
 
 .nav-links a {
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
   color: var(--text-muted);
   transition: color 0.2s ease;
 }
 
 .nav-links a:hover {
   color: var(--text-primary);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Theme Toggle Button */
+.btn-theme-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+}
+
+.btn-theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+html[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+html[data-theme="dark"] .icon-moon {
+  display: none;
 }
 
 /* Shared Buttons */
@@ -414,10 +536,12 @@ button {
   justify-content: center;
   gap: 9px;
   font-family: var(--font-display);
-  font-weight: 600;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   border-radius: var(--radius-sm);
   border: 1px solid transparent;
-  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
 .btn:active {
@@ -425,14 +549,12 @@ button {
 }
 
 .btn-primary {
-  background: var(--accent-crimson);
-  color: var(--text-primary);
-  box-shadow: 0 0 24px rgba(225, 29, 72, 0.28);
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .btn-primary:hover {
-  background: var(--accent-crimson-hover);
-  box-shadow: 0 0 28px rgba(225, 29, 72, 0.44);
+  background: var(--accent-hover);
 }
 
 .btn-secondary {
@@ -442,51 +564,42 @@ button {
 }
 
 .btn-secondary:hover {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-  background: rgba(34, 211, 238, 0.06);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .btn-nav-cta {
-  padding: 10px 16px;
-  font-size: 0.875rem;
+  height: 38px;
+  padding: 0 15px;
+  font-size: 0.8rem;
 }
 
 .btn-lg {
   padding: 13px 22px;
-  font-size: 0.95rem;
+  font-size: 0.875rem;
 }
 
 /* ==========================================================================
-   3. Hero Section
+   Hero Section — Editorial Streetwear Lookbook
    ========================================================================== */
 
 .hero-section {
-  position: relative;
-  padding: 84px 0 76px;
+  padding: 72px 0 64px;
   border-bottom: 1px solid var(--border-subtle);
-  overflow: hidden;
-  background:
-    radial-gradient(circle at 18% 15%, rgba(225, 29, 72, 0.15), transparent 42%),
-    radial-gradient(circle at 82% 20%, rgba(34, 211, 238, 0.1), transparent 38%),
-    var(--bg-base);
-}
-
-.hero-grid-bg {
-  position: absolute;
-  inset: 0;
-  background-image:
-    linear-gradient(to right, rgba(31, 38, 56, 0.38) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(31, 38, 56, 0.38) 1px, transparent 1px);
-  background-size: 48px 48px;
-  mask-image: radial-gradient(ellipse at center, black 30%, transparent 78%);
-  pointer-events: none;
+  background: var(--bg-base);
 }
 
 .hero-inner {
-  position: relative;
-  z-index: 1;
-  max-width: 860px;
+  max-width: 920px;
+}
+
+.hero-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
 }
 
 .hero-kicker {
@@ -495,37 +608,46 @@ button {
   gap: 9px;
   padding: 6px 12px;
   border-radius: 999px;
-  border: 1px solid var(--border-strong);
-  background: rgba(17, 21, 32, 0.85);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-surface);
   font-family: var(--font-display);
-  font-size: 0.75rem;
-  font-weight: 600;
+  font-size: 0.72rem;
+  font-weight: 700;
   letter-spacing: 0.1em;
+  text-transform: uppercase;
   color: var(--text-muted);
-  margin-bottom: 22px;
 }
 
 .kicker-dot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent-cyan);
+  background: var(--accent);
+}
+
+.hero-edition-code {
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--text-muted);
 }
 
 .hero-headline {
   margin: 0 0 18px;
   font-family: var(--font-display);
-  font-size: clamp(2.25rem, 5.2vw, 3.85rem);
+  font-size: clamp(2.35rem, 5.6vw, 4.15rem);
   font-weight: 700;
-  line-height: 1.04;
-  letter-spacing: -0.025em;
+  line-height: 1.01;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
   color: var(--text-primary);
 }
 
 .hero-subheadline {
-  margin: 0 0 32px;
-  max-width: 660px;
-  font-size: 1.075rem;
+  margin: 0 0 30px;
+  max-width: 650px;
+  font-size: 1.0625rem;
   color: var(--text-muted);
 }
 
@@ -533,8 +655,8 @@ button {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 14px;
-  margin-bottom: 34px;
+  gap: 12px;
+  margin-bottom: 32px;
 }
 
 .trust-pills {
@@ -560,16 +682,16 @@ button {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: var(--accent-cyan);
+  background: var(--accent);
 }
 
 /* ==========================================================================
-   4. Verified 6-Item Product Grid
+   Verified 6-Item Product Grid (No. 01 — No. 06)
    ========================================================================== */
 
 .catalog-section,
 .policies-section {
-  padding: 76px 0;
+  padding: 72px 0;
   scroll-margin-top: 72px;
 }
 
@@ -583,7 +705,7 @@ button {
   justify-content: space-between;
   gap: 24px;
   flex-wrap: wrap;
-  margin-bottom: 36px;
+  margin-bottom: 34px;
 }
 
 .section-title {
@@ -592,16 +714,16 @@ button {
   font-size: clamp(1.65rem, 3vw, 2.25rem);
   font-weight: 700;
   letter-spacing: -0.02em;
+  text-transform: uppercase;
 }
 
 .section-subtitle {
   margin: 0;
-  max-width: 460px;
+  max-width: 440px;
   font-size: 0.9375rem;
   color: var(--text-muted);
 }
 
-/* 2x3 responsive grid on desktop (3 columns x 2 rows), 1 column on mobile */
 .product-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -621,36 +743,42 @@ button {
 .product-card:hover {
   transform: translateY(-3px);
   border-color: var(--border-strong);
-  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.35);
-}
-
-.product-card-soldout:hover {
-  border-color: rgba(225, 29, 72, 0.45);
+  box-shadow: var(--shadow-card);
 }
 
 .product-visual {
   position: relative;
-  height: 220px;
-  padding: 20px;
+  height: 236px;
+  padding: 16px 18px 20px;
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: center;
-  background:
-    radial-gradient(circle at 50% 45%, rgba(34, 211, 238, 0.06), transparent 65%),
-    linear-gradient(180deg, #131826 0%, #0d111a 100%);
+  justify-content: space-between;
+  background: var(--bg-visual);
   border-bottom: 1px solid var(--border-subtle);
 }
 
-.product-card-soldout .product-visual {
-  background:
-    radial-gradient(circle at 50% 45%, rgba(225, 29, 72, 0.08), transparent 65%),
-    linear-gradient(180deg, #16141f 0%, #0d1018 100%);
+.visual-top-bar {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.item-index {
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 .apparel-svg {
   width: 100%;
-  max-width: 210px;
-  height: 172px;
+  max-width: 205px;
+  height: 168px;
   transition: transform 0.25s ease;
 }
 
@@ -659,39 +787,25 @@ button {
 }
 
 .stock-badge {
-  position: absolute;
-  top: 14px;
-  left: 14px;
   padding: 4px 10px;
-  border-radius: var(--radius-sm);
+  border-radius: 999px;
   font-family: var(--font-display);
-  font-size: 0.7rem;
+  font-size: 0.68rem;
   font-weight: 700;
   letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .badge-in-stock {
-  color: #4ade80;
-  background: rgba(34, 197, 94, 0.14);
-  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: var(--badge-in-text);
+  background: var(--badge-in-bg);
+  border: 1px solid var(--badge-in-border);
 }
 
 .badge-sold-out {
-  color: #fb7185;
-  background: rgba(225, 29, 72, 0.16);
-  border: 1px solid rgba(225, 29, 72, 0.42);
-}
-
-.sku-tag {
-  position: absolute;
-  top: 16px;
-  right: 14px;
-  font-family: var(--font-display);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  color: var(--text-muted);
+  color: var(--badge-out-text);
+  background: var(--badge-out-bg);
+  border: 1px solid var(--badge-out-border);
 }
 
 .product-body {
@@ -706,13 +820,15 @@ button {
   align-items: baseline;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
 .product-sizes {
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--accent-cyan);
+  font-family: var(--font-display);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  color: var(--accent);
 }
 
 .product-sizes-muted {
@@ -729,7 +845,7 @@ button {
 .product-title {
   margin: 0 0 10px;
   font-family: var(--font-display);
-  font-size: 1.075rem;
+  font-size: 1.05rem;
   font-weight: 700;
   line-height: 1.32;
   color: var(--text-primary);
@@ -755,34 +871,103 @@ button {
   padding: 10px 14px;
   border-radius: var(--radius-sm);
   border: 1px solid var(--border-strong);
-  background: var(--bg-surface-elevated);
+  background: var(--bg-base);
   color: var(--text-primary);
   font-family: var(--font-display);
-  font-size: 0.84rem;
-  font-weight: 600;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-card-chat:hover {
-  border-color: var(--accent-cyan);
-  color: var(--accent-cyan);
-  background: rgba(34, 211, 238, 0.08);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
 }
 
 .btn-card-waitlist {
-  border-color: rgba(225, 29, 72, 0.45);
-  background: rgba(225, 29, 72, 0.1);
-  color: #fda4af;
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
 }
 
 .btn-card-waitlist:hover {
-  border-color: var(--accent-crimson);
-  background: rgba(225, 29, 72, 0.2);
-  color: var(--text-primary);
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #ffffff;
 }
 
 /* ==========================================================================
-   5. Policies & Sizing Transparency Strip
+   Flat-Lay Size & Tolerance Note Callout
+   ========================================================================== */
+
+.size-callout {
+  margin-top: 34px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-lg);
+  padding: 26px;
+  scroll-margin-top: 90px;
+}
+
+.size-callout-header {
+  margin-bottom: 18px;
+}
+
+.size-callout-header h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
+}
+
+.size-callout-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.size-callout-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.size-metric {
+  flex-shrink: 0;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 5px 9px;
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid var(--accent-border);
+}
+
+.size-callout-item strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  margin-bottom: 4px;
+}
+
+.size-callout-item p {
+  margin: 0;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Storefront Policy Cards
    ========================================================================== */
 
 .policies-grid {
@@ -796,31 +981,28 @@ button {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   padding: 24px;
-  scroll-margin-top: 90px;
-}
-
-.policy-card:target {
-  border-color: var(--accent-cyan);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35);
 }
 
 .policy-icon {
-  width: 42px;
-  height: 42px;
-  border-radius: 10px;
-  background: #171d2c;
-  border: 1px solid var(--border-strong);
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+  background: var(--bg-surface-alt);
+  border: 1px solid var(--border-subtle);
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  color: var(--text-primary);
   margin-bottom: 16px;
 }
 
 .policy-card h3 {
   margin: 0 0 14px;
   font-family: var(--font-display);
-  font-size: 1.125rem;
+  font-size: 1.075rem;
   font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: -0.01em;
 }
 
 .policy-list {
@@ -829,7 +1011,7 @@ button {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  font-size: 0.9rem;
+  font-size: 0.89rem;
   color: var(--text-muted);
 }
 
@@ -838,19 +1020,19 @@ button {
 }
 
 .inline-link {
-  color: var(--accent-cyan);
+  color: var(--accent);
   text-decoration: underline;
   text-underline-offset: 3px;
 }
 
 /* ==========================================================================
-   7. Footer
+   Footer
    ========================================================================== */
 
 .site-footer {
   border-top: 1px solid var(--border-subtle);
-  background: #07090d;
-  padding: 34px 0;
+  background: var(--bg-surface);
+  padding: 32px 0;
 }
 
 .footer-inner {
@@ -869,7 +1051,7 @@ button {
 }
 
 /* ==========================================================================
-   Toast Feedback (bottom-left so it never overlaps DF Messenger bottom-right)
+   Toast Feedback (bottom-left away from DF Messenger bottom-right)
    ========================================================================== */
 
 .demo-toast {
@@ -880,11 +1062,11 @@ button {
   max-width: 380px;
   padding: 12px 16px;
   border-radius: var(--radius-md);
-  background: var(--bg-surface-elevated);
-  border: 1px solid var(--accent-cyan);
+  background: var(--bg-surface);
+  border: 1px solid var(--accent);
   color: var(--text-primary);
   font-size: 0.85rem;
-  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5);
+  box-shadow: var(--shadow-toast);
   opacity: 0;
   transform: translateY(10px);
   pointer-events: none;
@@ -905,12 +1087,13 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .size-callout-grid,
   .policies-grid {
     grid-template-columns: 1fr;
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 760px) {
   .nav-links {
     display: none;
   }
@@ -920,12 +1103,12 @@ button {
   }
 
   .hero-section {
-    padding: 58px 0 54px;
+    padding: 54px 0 48px;
   }
 
   .catalog-section,
   .policies-section {
-    padding: 54px 0;
+    padding: 52px 0;
   }
 }
 
@@ -938,7 +1121,8 @@ button {
     padding: 0 16px;
   }
 
-  .demo-tech-tag {
+  .demo-tech-tag,
+  .theme-label {
     display: none;
   }
 }

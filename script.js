@@ -1,11 +1,14 @@
 /* ==========================================================================
-   Team Apex Gaming — Interactive Merch Assistant Concept Demo
-   Client Interactions & Dialogflow Messenger Integration Hooks
+   TAG // MERCH DEMO — Editorial Storefront Interactions
+   Theme Toggle (localStorage), Test Guide Drawer, Clipboard & DF Messenger
    ========================================================================== */
 
 (function () {
   "use strict";
 
+  var THEME_STORAGE_KEY = "tag-merch-theme";
+  var rootEl = document.documentElement;
+  var themeToggleBtn = document.getElementById("theme-toggle");
   var guideToggleBtn = document.getElementById("toggle-test-guide");
   var cheatSheetDrawer = document.getElementById("test-cheat-sheet");
   var toastEl = document.getElementById("demo-toast");
@@ -21,9 +24,48 @@
     }
     toastTimer = window.setTimeout(function () {
       toastEl.classList.remove("is-visible");
-    }, 3200);
+    }, 3000);
   }
 
+  /* ------------------------------------------------------------------------
+     Light / Dark Theme Management (Default: Light)
+     ------------------------------------------------------------------------ */
+  function syncThemeButton(theme) {
+    if (!themeToggleBtn) return;
+    var isDark = theme === "dark";
+    themeToggleBtn.setAttribute("aria-pressed", String(isDark));
+    themeToggleBtn.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+
+    var labelEl = themeToggleBtn.querySelector(".theme-label");
+    if (labelEl) {
+      labelEl.textContent = isDark ? "Light" : "Dark";
+    }
+  }
+
+  function applyTheme(theme) {
+    var normalized = theme === "dark" ? "dark" : "light";
+    rootEl.setAttribute("data-theme", normalized);
+    syncThemeButton(normalized);
+    try {
+      localStorage.setItem(THEME_STORAGE_KEY, normalized);
+    } catch (e) {
+      /* Ignore storage quota / privacy mode restrictions */
+    }
+  }
+
+  // Sync button state with initial data-theme attribute (set in <head>)
+  syncThemeButton(rootEl.getAttribute("data-theme") === "dark" ? "dark" : "light");
+
+  if (themeToggleBtn) {
+    themeToggleBtn.addEventListener("click", function () {
+      var current = rootEl.getAttribute("data-theme") === "dark" ? "dark" : "light";
+      applyTheme(current === "dark" ? "light" : "dark");
+    });
+  }
+
+  /* ------------------------------------------------------------------------
+     Collapsible Demo Test Cheat Sheet Drawer
+     ------------------------------------------------------------------------ */
   function setDrawerOpen(isOpen) {
     if (!guideToggleBtn || !cheatSheetDrawer) return;
     guideToggleBtn.setAttribute("aria-expanded", String(isOpen));
@@ -50,22 +92,26 @@
     });
   }
 
+  /* ------------------------------------------------------------------------
+     Dialogflow Messenger Chat Triggers
+     ------------------------------------------------------------------------ */
   function openMerchAssistant() {
     var chatBubble = document.querySelector("df-messenger-chat-bubble");
     chatBubble?.openChat();
 
     if (!chatBubble) {
-      showToast("Dialogflow Messenger embed not mounted yet. Paste the <df-messenger> snippet before </body>.");
+      showToast("Dialogflow Messenger widget is unavailable in this preview.");
     }
   }
 
-  var chatTriggers = document.querySelectorAll("[data-open-chat]");
-  chatTriggers.forEach(function (button) {
+  document.querySelectorAll("[data-open-chat]").forEach(function (button) {
     button.addEventListener("click", openMerchAssistant);
   });
 
-  var copyButtons = document.querySelectorAll("[data-copy]");
-  copyButtons.forEach(function (button) {
+  /* ------------------------------------------------------------------------
+     Click-to-Copy for Sandbox Test Orders (#1001 - #1004)
+     ------------------------------------------------------------------------ */
+  document.querySelectorAll("[data-copy]").forEach(function (button) {
     button.addEventListener("click", function () {
       var value = button.getAttribute("data-copy");
       if (!value) return;
