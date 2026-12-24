@@ -87,3 +87,24 @@
     });
   });
 })();
+window.addEventListener('df-messenger-loaded', () => {
+  const dfMessenger = document.querySelector('df-messenger');
+  if (!dfMessenger) return;
+
+  dfMessenger.renderCustomText(
+    "Welcome to Team Apex Gaming! I'm your official Merch Assistant. What can I help you with today?",
+    true
+  );
+
+  dfMessenger.renderCustomCard([
+    {
+      type: 'chips',
+      options: [
+        { text: 'Find Merch & Size' },
+        { text: 'Track My Order' },
+        { text: 'Return / Defect Help' },
+        { text: 'Shipping & Drop FAQs' }
+      ]
+    }
+  ]);
+});
